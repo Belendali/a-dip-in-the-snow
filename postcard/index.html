@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7787ac">
+<title>A Dip in the Snow · A New York Postcard</title>
+<meta name="description" content="Four people, three marshmallows and one very full mug. Hold to dip a marshmallow in this interactive winter postcard from New York.">
+<link rel="canonical" href="https://belendali.github.io/a-dip-in-the-snow/postcard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Dip in the Snow · A New York Postcard">
+<meta property="og:description" content="Four people, three marshmallows and one very full mug. Hold to dip a marshmallow in this interactive winter postcard from New York.">
+<meta property="og:url" content="https://belendali.github.io/a-dip-in-the-snow/postcard/">
+<meta property="og:image" content="https://belendali.github.io/a-dip-in-the-snow/assets/preview.jpg">
+<meta property="og:image:width" content="1288">
+<meta property="og:image:height" content="1608">
+<meta property="og:image:alt" content="A family with giant treats walks through a snowy Christmas market in New York.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23244978'/%3E%3Cpath d='M32 7v50M10 19.5l44 25M10 44.5l44-25M25 13l7 6 7-6M25 51l7-6 7 6M12 29l9-3-1-9M44 47l-1-9 9-3M12 35l9 3-1 9M44 17l-1 9 9 3' fill='none' stroke='%23fff8e9' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="../assets/poster.webp">
+<link rel="stylesheet" href="../assets/play.css">
+<style>
+/* Light diffused through etched glass. */
+html,body{background:#697ea6}
+main{height:var(--height);width:100%;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden}
+.frost{position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden;
+ background:
+ radial-gradient(ellipse 65% 75% at 70% 106%,#b6cbe2 2%,transparent 87%),
+ radial-gradient(ellipse 52% 72% at 105% 32%,#9289ac 0,transparent 90%),
+ radial-gradient(ellipse 58% 57% at -9% 59%,#e6c3bd99 0,transparent 85%),
+ linear-gradient(132deg,#556f99 0%,#9ca5c6 39%,#637ca3 72%,#435d83 100%)}
+.frost:before{content:"";position:absolute;inset:-6%;filter:blur(clamp(7px,1.55vmin,24px));background:
+ radial-gradient(ellipse 17% 43% at 9% 1%,#d9ecff80,transparent 100%),
+ radial-gradient(ellipse 24% 28% at 9% 44%,#fde4c44d,transparent 95%),
+ radial-gradient(ellipse 21% 43% at 92% 0%,#243c68a6,transparent 97%),
+ radial-gradient(ellipse 18% 30% at 89% 53%,#f1c4995c,transparent 85%),
+ radial-gradient(circle at 5% 44%,#ffe1a7cc 0 2.2vmin,transparent 3.9vmin),
+ radial-gradient(circle at 10% 41%,#fff8d9cb 0 1.75vmin,transparent 3.4vmin),
+ radial-gradient(circle at 14% 43%,#ffddad99 0 1.2vmin,transparent 2.5vmin),
+ radial-gradient(circle at 11% 37%,#ffead499 0 1.2vmin,transparent 2.45vmin),
+ radial-gradient(circle at 25% 49%,#fff0d589 0 3vmin,transparent 5vmin),
+ radial-gradient(circle at 84% 47%,#ffe8c2bd 0 2.8vmin,transparent 4.3vmin),
+ radial-gradient(circle at 89% 51%,#ffdfacbf 0 1.7vmin,transparent 3vmin),
+ radial-gradient(circle at 92% 45%,#ffd6a0d6 0 1.5vmin,transparent 2.7vmin),
+ radial-gradient(circle at 94% 57%,#fee3bd8f 0 2.5vmin,transparent 4.5vmin),
+ radial-gradient(circle at 81% 27%,#e7f0ff54 0 2.2vmin,transparent 4.8vmin),
+ radial-gradient(circle at 15% 17%,#eff4ff4d 0 3.4vmin,transparent 6vmin),
+ radial-gradient(ellipse 31% 54% at 24% 115%,#2e4978a1,transparent 97%),
+ linear-gradient(114deg,transparent 7%,#edf5ff29 11%,#f1f7ff38 16%,transparent 21%,transparent 73%,#d8ecff26 78%,transparent 80%)}
+.frost:after{content:"";position:absolute;inset:0;opacity:.36;mix-blend-mode:soft-light;
+ background-image:url("data:image/svg+xml,%3Csvg width='204' height='204' viewBox='0 0 204 204' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23grain)' d='M0 0h204v204H0z'/%3E%3C/svg%3E")}
+@media(max-aspect-ratio:4/5){
+ .frost:before{inset:50% auto auto 50%;width:calc(var(--height)*1.12);height:112vw;transform:translate(-50%,-50%) rotate(90deg)}
+}
+.post{width:min(89vw,69.5vh);width:min(89vw,69.5dvh);aspect-ratio:1288/1608;position:relative;isolation:isolate;container-type:inline-size;filter:drop-shadow(0 1px 1px #192b4e80) drop-shadow(0 5px 6px #16264c4d) drop-shadow(0 22px 24px #14244852);touch-action:manipulation;-webkit-touch-callout:none}
+@media (max-aspect-ratio:4/5){.post{width:min(88vw,69dvh)}}
+@media (max-height:530px){.post{width:min(91vw,71dvh)}}
+.post:before{content:"";position:absolute;inset:-2.15cqw;z-index:-1;background-color:var(--paper);background-image:radial-gradient(ellipse at top left,#fffdf8,#f9efdb);--space:2.12cqw;--cut:.53cqw;--hole:transparent calc(var(--cut) - .35px),black calc(var(--cut) + .4px);
+mask:radial-gradient(circle at left,var(--hole)) left/100% var(--space) repeat-y,radial-gradient(circle at right,var(--hole)) right/100% var(--space) repeat-y,radial-gradient(circle at top,var(--hole)) top/var(--space) 100% repeat-x,radial-gradient(circle at bottom,var(--hole)) bottom/var(--space) 100% repeat-x;mask-composite:intersect}
+.art{position:absolute;inset:0;background:#bfbee0 var(--poster) center/cover;overflow:hidden;isolation:isolate}
+</style>
+</head>
+<body>
+<main aria-label="A Dip in the Snow · New York">
+<div class="frost" aria-hidden="true"></div>
+<div class="post" data-phase="loading">
+<div class="art">
+<video id="film" src="../assets/snow.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="A family carries a giant pizza slice, a cup of cocoa, a marshmallow skewer and a bagel past a snowy New York Christmas market."></video>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="tap" type="button" aria-label="Hold to dip" disabled>
+ <span class="hint">
+  <svg class="spark" viewBox="0 0 32 50" aria-hidden="true"><path d="M21 14l-7-8M17 24L4 22M21 34l-9 6"/></svg>
+  <span class="pill">
+    <svg class="icon hand" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.15">
+    <path d="M14 19V8a2.3 2.3 0 014.6 0v7-2a2.15 2.15 0 014.3 0v3-1a2 2 0 014 0v3a2 2 0 014 0v4a8.6 8.6 0 01-8.5 8.5h-2.9c-3.7 0-5.2-1.8-7.5-4.7l-5-6a2.2 2.2 0 013.2-3.1l3.8 3.1" transform="translate(-1.8 0)"/>
+    <path d="M6.5 8H3m5.8-5L6.9 1m15.3 4.5 2.5-2.3M15.3 2V0" stroke-width="1.75"/></g></svg>
+    <svg class="icon repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.1 7M3.7 4v6.4h6.4"/></svg>
+    <svg class="icon start" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5c0-1 1.1-1.6 2-1.1l11 6.5c.9.55.9 1.65 0 2.2L9 19.6c-.9.5-2-.1-2-1.1z"/></svg>
+    <span id="label">Hold to dip</span>
+  </span>
+  <svg class="spark right" viewBox="0 0 32 50" aria-hidden="true"><path d="M21 14l-7-8M17 24L4 22M21 34l-9 6"/></svg>
+ </span>
+</button>
+<button type="button" id="sound" aria-pressed="false" aria-label="Sound on"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-width="1.4"/><path class="on" d="M16 8.4a6 6 0 0 1 0 7.2M18.8 5.6a9 9 0 0 1 0 12.8"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></span></button>
+<output class="sr" id="live" aria-live="polite"></output>
+</div></div>
+</main>
+<script src="../assets/play.js"></script>
+</body>
+</html>
