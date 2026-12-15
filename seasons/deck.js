@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const seasons = [
+    {key:'winter', name:'Winter', stop:85/24, verb:'dip', color:'#9ca5c6', scene:'Dip a marshmallow in hot chocolate at the Christmas market.'},
     {key:'spring', name:'Spring', stop:86/24, verb:'blow', color:'#d6b2b7', scene:'Blow a dandelion on Roosevelt Island.'},
     {key:'summer', name:'Summer', stop:70/24, verb:'split', color:'#75bbcf', scene:'Split a double ice pop at Coney Island.'},
-    {key:'autumn', name:'Autumn', stop:82/24, verb:'snap', color:'#c39579', scene:'Take a Halloween photo in Central Park.'},
-    {key:'winter', name:'Winter', stop:85/24, verb:'dip', color:'#9ca5c6', scene:'Dip a marshmallow in hot chocolate at the Christmas market.'}
+    {key:'autumn', name:'Autumn', stop:82/24, verb:'snap', color:'#c39579', scene:'Take a Halloween photo in Central Park.'}
   ];
   const resource = name => name === 'winter.mp4' ? '../assets/snow.mp4' :
     name === 'winter.webp' ? '../assets/poster.webp' : 'media/' + name;
@@ -125,7 +125,7 @@
     document.querySelector('meta[name="theme-color"]').content = seasons[i].color;
     seasonLabel.textContent = seasons[i].name;
   }
-  function openCard(i) {
+  function prepareCard(i) {
     current = i;
     const season = seasons[i];
     restoreSound = false;
@@ -137,7 +137,6 @@
     film.setAttribute('aria-label', season.name + ' in New York. ' + season.scene);
     film.src = resource(season.key + '.mp4');
     audio(soundChoice === true);
-    play('intro', false);
   }
 
   // Put the destination under the moving card, even when skipping a season.
@@ -182,7 +181,8 @@
     front.style.transform = '';
     [order[1], order[2], current].forEach((i, j) => paint(backs[j], i));
     turning = false;
-    openCard(target);
+    prepareCard(target);
+    play('intro', false);
     if (requested !== target) turn(requested);
   }
   function choose(i) {
@@ -276,7 +276,55 @@
   window.addEventListener('blur', cancelDrag);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelDrag(); });
 
-  highlight(current);
-  stack(wrap(current + 1));
-  openCard(current);
+  // Lay the three illustrated prints down, then the opening landscape.
+  // The first film buffers behind the paper and starts only after it settles.
+  async function arrive() {
+    turning = true;
+    highlight(current);
+    setPhase('loading');
+    const cards = [...backs].reverse().concat(front);
+    const covers = cards.map((card, i) => {
+      const key = seasons[wrap(current + i + 1)].key;
+      const image = new Image();
+      image.src = resource(key + (card === front ? '-start.webp' : '.webp'));
+      card.style.setProperty('--poster', 'url("' + image.src + '")');
+      return image;
+    });
+    prepareCard(current);
+    if (!reduced.matches && front.animate) {
+      const deck = byId('deck');
+      let skip;
+      const skipped = new Promise(resolve => { skip = resolve; });
+      deck.addEventListener('pointerdown', skip, {once:true});
+      const ready = Promise.all(covers.map(image => image.decode?.().catch(() => {})));
+      await Promise.race([ready, skipped, new Promise(resolve => setTimeout(resolve, 650))]);
+      document.body.classList.add('falling');
+      const falls = cards.map((card, i) => {
+        const side = [-1, 1, -.78, .58][i];
+        const base = getComputedStyle(card).transform;
+        const pose = (x, y, twist, tip, scale) =>
+          'perspective(1100px) translate3d(' + x * side + '%, ' + y + ', 0) ' +
+          'rotateX(' + tip + 'deg) rotate(' + twist * side + 'deg) scale(' + scale + ') ' +
+          (base === 'none' ? '' : base);
+        return card.animate([
+          {transform:pose(23, '-116vh', 15, -24, 1.07), easing:'cubic-bezier(.35,.02,.7,.55)'},
+          {transform:pose(-3.8, '-21%', -5.2, 8, 1.035), offset:.47, easing:'cubic-bezier(.14,.55,.24,1)'},
+          {transform:pose(.5, '1.5%', .85, -1, .997), offset:.77, easing:'ease-out'},
+          {transform:pose(-.12, '-.42%', -.17, .2, 1), offset:.89, easing:'ease-in-out'},
+          {transform:pose(0, '0%', 0, 0, 1)}
+        ], {duration:820, delay:410*i, fill:'backwards'});
+      });
+      await Promise.race([Promise.all(falls.map(a => a.finished)), skipped]);
+      deck.removeEventListener('pointerdown', skip);
+      falls.forEach(a => a.cancel());
+    } else {
+      stack(wrap(current + 1));
+    }
+    document.body.classList.remove('opening','falling');
+    turning = false;
+    if (requested !== current) return turn(requested);
+    if (film.error) setPhase('boot');
+    else play('intro', false);
+  }
+  arrive();
 })();

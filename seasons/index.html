@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Four Seasons in New York</title>
-<link rel="preload" href="media/spring-start.webp" as="image">
-<meta name="theme-color" content="#d6b2b7">
+<link rel="preload" href="media/winter-start.webp" as="image">
+<meta name="theme-color" content="#9ca5c6">
 <meta name="description" content="One family, two sisters, four tiny adventures. Swipe through the seasons and hold to bring each New York postcard to life.">
 <meta property="og:title" content="Four Seasons in New York">
 <meta property="og:type" content="website">
@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="controls.css">
-<link rel="stylesheet" href="deck.css?v=2">
+<link rel="stylesheet" href="deck.css?v=3">
 </head>
-<body data-season="spring">
+<body class="opening" data-season="winter">
 <main aria-label="Four seasons in New York" aria-roledescription="carousel">
 <div class="frost" aria-hidden="true"></div>
 <div id="deck">
@@ -31,7 +31,7 @@
    <video id="film" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
    <div class="portrait" aria-hidden="true"></div>
    <canvas id="snow" aria-hidden="true"></canvas>
-   <button id="tap" type="button" aria-label="Hold to blow" aria-disabled="true">
+   <button id="tap" type="button" aria-label="Hold to dip" aria-disabled="true">
  <span class="hint">
   <svg class="spark" viewBox="0 0 32 50" aria-hidden="true"><path d="M21 14l-7-8M17 24L4 22M21 34l-9 6"/></svg>
   <span class="pill">
@@ -41,7 +41,7 @@
     <path d="M6.5 8H3m5.8-5L6.9 1m15.3 4.5 2.5-2.3M15.3 2V0" stroke-width="1.75"/></g></svg>
     <svg class="icon repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.1 7M3.7 4v6.4h6.4"/></svg>
     <svg class="icon start" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5c0-1 1.1-1.6 2-1.1l11 6.5c.9.55.9 1.65 0 2.2L9 19.6c-.9.5-2-.1-2-1.1z"/></svg>
-    <span id="label">Hold to blow</span>
+    <span id="label">Hold to dip</span>
   </span>
   <svg class="spark right" viewBox="0 0 32 50" aria-hidden="true"><path d="M21 14l-7-8M17 24L4 22M21 34l-9 6"/></svg>
  </span>
@@ -54,11 +54,11 @@
 </div>
 <nav aria-label="Choose a season">
 <button type="button" aria-label="Previous season" id="prev" class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-<span id="season" aria-live="polite" aria-atomic="true">Spring</span>
+<span id="season" aria-live="polite" aria-atomic="true">Winter</span>
 <button type="button" aria-label="Next season" id="next" class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </nav>
 </main>
-<script src="deck.js?v=2"></script>
+<script src="deck.js?v=3"></script>
 <script src="air.js"></script>
 </body>
 </html>
