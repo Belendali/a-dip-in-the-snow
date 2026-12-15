@@ -1,0 +1,44 @@
+:root{
+
+ color-scheme:dark;
+ --sky:#c1c0e1;
+ --paper:#fff8e9;
+ --height:100vh;
+ --height:100dvh;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#3f1d13}
+body{font-family:"Avenir Next","Nunito","Trebuchet MS",Arial,sans-serif;overflow:hidden;isolation:isolate;-webkit-user-select:none;user-select:none}
+video{height:100%;width:100%;display:block;object-fit:cover;pointer-events:none}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.86}
+button{border:0;margin:0;outline-offset:4px;cursor:pointer;color:inherit;font:inherit;display:grid;place-items:center;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffdc85}
+#tap{position:absolute;inset:0;width:100%;height:100%;background:transparent;touch-action:manipulation;outline-offset:-5px}
+#tap:focus:not(:focus-visible){outline:none}
+#tap[aria-disabled=true]{opacity:1;cursor:default}
+#sound{position:absolute;z-index:3;top:1.6cqw;right:1.6cqw;width:clamp(42px,8.6cqw,60px);aspect-ratio:1;background:none;color:#fffcf3;transition:transform .2s}
+#sound:hover{transform:scale(1.075)}
+#sound span{display:grid;place-items:center;width:clamp(32px,6.3cqw,44px);aspect-ratio:1;border-radius:50%;background:#27315480;box-shadow:0 1px 3px #2b244429,inset 0 0 0 1px #ffffff8c;backdrop-filter:blur(5px)}
+#sound svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .on{display:none}
+.hint{position:absolute;left:50%;top:90%;transform:translate(-50%,-37%) scale(.94);display:flex;justify-content:center;align-items:center;gap:1.55cqw;white-space:nowrap;opacity:0;transition:opacity .16s,transform .22s;pointer-events:none}
+[data-phase=ready] .hint,[data-phase=again] .hint,[data-phase=boot] .hint,[data-phase=resume] .hint{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .28s,transform .44s cubic-bezier(.22,1.38,.48,1)}
+.pill{position:relative;display:flex;justify-content:center;align-items:center;min-height:clamp(43px,10.2cqw,69px);gap:1.35cqw;padding:.6cqw 4.9cqw;line-height:1.2;font-size:clamp(15px,3.26cqw,22px);font-weight:750;letter-spacing:.005em;color:#fff8e9;background:linear-gradient(165deg,#cb4637,#b83129);border-radius:50px;box-shadow:0 3px 0 #882a27,0 5px 8px #6c374328;transition:transform .16s,box-shadow .16s}
+.pill:after{content:"";position:absolute;border-radius:inherit;inset:clamp(3px,.72cqw,6px);border:1.2px dashed #ffdfb4c4}
+.pill svg{width:clamp(21px,4.9cqw,33px);height:auto;overflow:visible;flex-shrink:0}
+#tap.pressing .pill{transform:translateY(3px) scale(.957);box-shadow:0 1px 0 #91271f,0 3px 6px #6c374320}
+.hint>.spark{width:4.9cqw;min-width:16px;fill:none;stroke:#922c27;stroke-width:2.45;stroke-linecap:round;animation:hint 2.1s ease-in-out infinite}
+.hint>.right{transform:scaleX(-1)}
+@keyframes hint{0%,100%{opacity:.68;translate:0 0}50%{opacity:.99;translate:-.43cqw 0}}
+.hint>.right{animation-name:hint-right}
+@keyframes hint-right{0%,100%{opacity:.68;translate:0 0}50%{opacity:.99;translate:.43cqw 0}}
+.hand{transform:rotate(-13deg)}
+#tap .icon{display:none}
+[data-phase=ready] #tap .hand,[data-phase=again] #tap .repeat,[data-phase=boot] #tap .start,[data-phase=resume] #tap .start{display:block}
+[data-phase=again] .spark,[data-phase=resume] .spark,[data-phase=boot] .spark{visibility:hidden}
+[data-phase=again] .pill{background:#244978;box-shadow:0 3px 0 #142f56,0 6px 9px #27365733}
+@media(hover:hover){#tap:not(.pressing):hover .pill{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+@media(max-height:410px){.hint{top:89.6%}.pill{min-height:35px;font-size:13px}#sound{top:0;right:0}}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
