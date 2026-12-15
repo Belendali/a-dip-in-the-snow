@@ -276,49 +276,136 @@
   window.addEventListener('blur', cancelDrag);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelDrag(); });
 
-  // Lay the three illustrated prints down, then the opening landscape.
-  // The first film buffers behind the paper and starts only after it settles.
-  async function arrive() {
-    turning = true;
-    highlight(current);
-    setPhase('loading');
+  // Orbit the stack, then lift the camera and push in as winter touches down.
+  // Sample the two overlapping curves once and let the browser interpolate.
+  function cameraPath(width, portrait) {
+    return Array.from({length:49}, (_, n) => {
+      const t = n / 48;
+      const orbit = 1 - (1 - t) ** 2;
+      const u = Math.max(0, (t - .52) / .48);
+      const push = u * u * (3 - 2 * u);
+      const tilt = (55 - 19 * orbit) * (1 - push);
+      const pan = (-6 + 10 * orbit) * (1 - push);
+      const rise = (13 - 5 * orbit) * (1 - push);
+      const roll = (-20 + 26 * orbit) * (1 - push);
+      const zoom = 1 - (.30 + .12 * portrait - .08 * orbit) * (1 - push);
+      return {transform: `perspective(${3 * width}px) translate(${pan}%, ${rise}%)
+        scale3d(${zoom},${zoom},${zoom}) rotateX(${tilt}deg) rotateZ(${roll}deg)`};
+    });
+  }
+
+  function openingShot(cards, animations, shadows) {
+    const deck = byId('deck');
+    const width = Math.max(1, deck.offsetWidth);
+    const duration = 2820;
+    // Tall phones have more space above the deck but less room for sideways drift.
+    const extraHeight = Math.max(0, innerHeight / width - 1.64);
+    const portrait = Math.min(1, Math.max(0, (width / innerWidth - .56) * 4));
+    const entry = 1.95 + Math.min(1.28, extraHeight);
+    const angles = cards.map(card => getComputedStyle(card).transform);
+    animations.push(deck.animate(cameraPath(width, portrait), {duration}));
+    animations.push(document.querySelector('.frost').animate([
+      {transform:'translate(3%, -4%) scale(1.16)'},
+      {transform:'translate(-1.6%, -2%) scale(1.09)', offset:.56},
+      {transform:'none'}
+    ], {duration, easing:'cubic-bezier(.3,.2,.4,1)'}));
+
+    cards.forEach((card, i) => {
+      const top = card === front;
+      const delay = [0, 470, 935, 1490][i];
+      const fall = top ? 980 : 830;
+      const span = duration - delay;
+      const direction = [-1, 1, -.83, .72][i];
+      const side = direction * (1 - .48 * portrait);
+      const drift = [30 + 8 * extraHeight, 0, 6, -5][i] * portrait;
+      const fan = top ? 0 : direction * (1 - .23 * portrait);
+      const layer = i * .8;
+      const rest = angles[i] === 'none' ? '' : angles[i];
+      const pose = (x, y, lift, yaw, pitch, bank) =>
+        `translate3d(${x}%, ${y}%, ${lift * width + layer}px)
+         rotateZ(${yaw}deg) rotateX(${pitch}deg) rotateY(${bank}deg) ${rest}`;
+      const land = pose(6 * fan, 1.5 * fan, 0, 5 * fan, 0, 0);
+      // Touch one corner down first, then lower the opposite edge.
+      const track = [
+        {transform:pose(32*side + drift, -58 - 32*portrait, entry, 26*side, -24, 15*side),
+          offset:0, opacity:0, easing:'cubic-bezier(.31,.22,.61,.75)'},
+        {opacity:1, offset:.04},
+        {transform:pose(15*side + drift*.55, -16, .62, 12*side, -10, -10*side),
+          offset:.38, easing:'cubic-bezier(.32,.4,.56,.8)'},
+        {transform:pose(6*fan - 3*side, 1.5*fan + 1, .052, 5*fan - 2*side, 2.5, -2.8*side),
+          offset:.69, easing:'cubic-bezier(.22,.52,.38,1)'},
+        {transform:pose(6*fan - side, 1.5*fan + .5, .009, 5*fan - .65*side, -.6, .25*side),
+          offset:.8, easing:'ease-out'},
+        {transform:land, offset:1}
+      ];
+      // The top stamp stays put while the others slide into their resting angles.
+      track.forEach(frame => { frame.offset *= fall / span; });
+      if (!top) {
+        track.push({transform:land, offset:(2040 - delay) / span, easing:'cubic-bezier(.4,0,.2,1)'});
+      }
+      track.push({transform:angles[i], offset:1});
+      animations.push(card.animate(track, {duration:span, delay, fill:'both'}));
+
+      // Project a soft shadow onto the previous card, independent of the flying paper.
+      const shade = document.createElement('div');
+      shade.className = 'cast';
+      card.before(shade);
+      shadows.push(shade);
+      const shadow = (x, y, scale) =>
+        `translate3d(${x}%, ${y}%, ${layer - .38}px) rotate(${5*fan}deg) scale(${scale}) ${rest}`;
+      animations.push(shade.animate([
+        {transform:shadow(24*side + 12, -10, .76), opacity:0},
+        {transform:shadow(12*side + 6, 0, .90), opacity:.12, offset:.45},
+        {transform:shadow(6*fan + 2, 1.5*fan + 3, 1), opacity:.32, offset:.7},
+        {transform:shadow(6*fan, 1.5*fan, .97), opacity:0}
+      ], {duration:fall, delay, fill:'both'}));
+    });
+  }
+
+  async function dropCards() {
     const cards = [...backs].reverse().concat(front);
     const covers = cards.map((card, i) => {
       const key = seasons[wrap(current + i + 1)].key;
       const image = new Image();
       image.src = resource(key + (card === front ? '-start.webp' : '.webp'));
       card.style.setProperty('--poster', 'url("' + image.src + '")');
-      return image;
+      return image.decode?.().catch(() => {});
     });
     prepareCard(current);
-    if (!reduced.matches && front.animate) {
-      const deck = byId('deck');
-      let skip;
-      const skipped = new Promise(resolve => { skip = resolve; });
-      deck.addEventListener('pointerdown', skip, {once:true});
-      const ready = Promise.all(covers.map(image => image.decode?.().catch(() => {})));
-      await Promise.race([ready, skipped, new Promise(resolve => setTimeout(resolve, 650))]);
+    const animations = [], shadows = [];
+    let skip;
+    const skipped = new Promise(resolve => { skip = () => resolve(false); });
+    const shortcut = e => { if (['Escape','Enter',' '].includes(e.key)) skip(); };
+    window.addEventListener('pointerdown', skip, {once:true});
+    window.addEventListener('keydown', shortcut);
+    reduced.addEventListener?.('change', skip);
+    try {
+      const ready = Promise.all(covers).then(() => true);
+      const deadline = new Promise(resolve => setTimeout(() => resolve(true), 800));
+      if (!await Promise.race([ready, skipped, deadline])) return;
       document.body.classList.add('falling');
-      const falls = cards.map((card, i) => {
-        const side = [-1, 1, -.78, .58][i];
-        const base = getComputedStyle(card).transform;
-        const pose = (x, y, twist, tip, scale) =>
-          'perspective(1100px) translate3d(' + x * side + '%, ' + y + ', 0) ' +
-          'rotateX(' + tip + 'deg) rotate(' + twist * side + 'deg) scale(' + scale + ') ' +
-          (base === 'none' ? '' : base);
-        return card.animate([
-          {transform:pose(23, '-116vh', 15, -24, 1.07), easing:'cubic-bezier(.35,.02,.7,.55)'},
-          {transform:pose(-3.8, '-21%', -5.2, 8, 1.035), offset:.47, easing:'cubic-bezier(.14,.55,.24,1)'},
-          {transform:pose(.5, '1.5%', .85, -1, .997), offset:.77, easing:'ease-out'},
-          {transform:pose(-.12, '-.42%', -.17, .2, 1), offset:.89, easing:'ease-in-out'},
-          {transform:pose(0, '0%', 0, 0, 1)}
-        ], {duration:820, delay:410*i, fill:'backwards'});
-      });
-      await Promise.race([Promise.all(falls.map(a => a.finished)), skipped]);
-      deck.removeEventListener('pointerdown', skip);
-      falls.forEach(a => a.cancel());
+      openingShot(cards, animations, shadows);
+      await Promise.race([Promise.all(animations.map(a => a.finished)), skipped]);
+    } catch (error) {
+      console.warn('Skipping the opening animation', error);
+    } finally {
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('keydown', shortcut);
+      reduced.removeEventListener?.('change', skip);
+      animations.forEach(a => a.cancel());
+      shadows.forEach(shade => shade.remove());
+    }
+  }
+
+  async function arrive() {
+    turning = true;
+    highlight(current);
+    setPhase('loading');
+    if (!reduced.matches && front.animate) {
+      await dropCards();
     } else {
       stack(wrap(current + 1));
+      prepareCard(current);
     }
     document.body.classList.remove('opening','falling');
     turning = false;

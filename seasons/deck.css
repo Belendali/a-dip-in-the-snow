@@ -196,14 +196,34 @@ main{
 #tap[aria-disabled="true"]:active{cursor:grabbing}
 #tap:focus-visible{outline:3px solid #fffcf2;outline-offset:-5px;box-shadow:inset 0 0 0 7px #2a264a8c}
 
-/* Show the paper before the controls. No empty shadow while the stack is in midair. */
+/* The deck is a shared 3D space only during the opening shot. */
+.opening:not(.falling) .frost{transform:translate(3%, -4%) scale(1.16)}
 .opening:not(.falling) .post{visibility:hidden}
-.opening #deck{box-shadow:none}
+.opening #deck{isolation:auto;transform-style:preserve-3d}
+.opening:not(.falling) #deck{box-shadow:none}
+.opening.falling #deck{transition:box-shadow .36s .5s ease-out}
 .opening nav,.opening #sound{visibility:hidden;opacity:0}
 nav,#sound{transition:opacity .26s ease,transform .2s}
-#deck{transition:box-shadow .32s ease-out}
 .opening .post{will-change:transform;pointer-events:none}
 .opening #tap{pointer-events:none}
+.cast{
+  position:absolute;
+  inset:0;
+  background:#201937;
+  filter:blur(calc(var(--card-w)*.036));
+  pointer-events:none;
+}
+.opening.falling .front .art:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(112deg,transparent 19%,#fff8ed2e 46%,#f3faff0f 60%,transparent 80%);
+  animation:glance 1.08s 1.70s ease-in-out both;
+}
+@keyframes glance{
+  from{transform:translateX(-88%)}
+  to{transform:translateX(88%)}
+}
 
 /* Keep the arrows in place when the season changes. */
 nav{
