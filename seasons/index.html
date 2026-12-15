@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="controls.css">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="deck.css?v=2">
 </head>
 <body data-season="spring">
 <main aria-label="Four seasons in New York" aria-roledescription="carousel">
@@ -54,11 +54,11 @@
 </div>
 <nav aria-label="Choose a season">
 <button type="button" aria-label="Previous season" id="prev" class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-<div class="months"><button type="button" class="season" aria-label="Spring" aria-pressed="true">Spring</button><button type="button" class="season" aria-label="Summer" aria-pressed="false">Summer</button><button type="button" class="season" aria-label="Autumn" aria-pressed="false">Autumn</button><button type="button" class="season" aria-label="Winter" aria-pressed="false">Winter</button></div>
+<span id="season" aria-live="polite" aria-atomic="true">Spring</span>
 <button type="button" aria-label="Next season" id="next" class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </nav>
 </main>
-<script src="deck.js"></script>
+<script src="deck.js?v=2"></script>
 <script src="air.js"></script>
 </body>
 </html>

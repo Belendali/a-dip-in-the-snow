@@ -2,7 +2,7 @@
 
 [Play the four postcards](https://belendali.github.io/a-dip-in-the-snow/seasons/)
 
-Swipe across a card, choose a season below it, or use the left and right arrow keys. When the family stops, hold anywhere on the picture.
+Swipe across a card, tap the arrows below it, or use the left and right arrow keys. When the family stops, hold anywhere on the picture.
 
 - [Spring on Roosevelt Island](https://belendali.github.io/a-dip-in-the-snow/seasons/#spring) · Blow on a dandelion.
 - [Summer at Coney Island](https://belendali.github.io/a-dip-in-the-snow/seasons/#summer) · Split a double ice pop.

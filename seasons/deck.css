@@ -196,47 +196,32 @@ main{
 #tap[aria-disabled="true"]:active{cursor:grabbing}
 #tap:focus-visible{outline:3px solid #fffcf2;outline-offset:-5px;box-shadow:inset 0 0 0 7px #2a264a8c}
 
-/* Four serif labels, with a short ink stroke under the current season. */
+/* Keep the arrows in place when the season changes. */
 nav{
-  display:flex;
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:46px 4.6em 46px;
   align-items:stretch;
-  width:min(calc(var(--room-x) - 12px),clamp(365px,calc(var(--card-w)*.94),540px));
   margin-top:max(22px,calc(var(--card-w)*.092));
   height:var(--nav-h);
   flex:none;
   font-family:"Baskerville","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  font-size:clamp(14px,min(4.45vw,calc(13px + var(--card-w)*.014)),23px);
+  font-size:clamp(20px,calc(14px + var(--card-w)*.018),28px);
   line-height:1.1;
-  letter-spacing:.012em;
   color:var(--ink);
   text-shadow:0 1px 1px #fff8ed5e;
 }
-nav button{
-  position:relative;
+#season{
+  display:grid;
+  place-items:center;
+  color:var(--active);
+  font-style:italic;
+  letter-spacing:.012em;
+}
+.arrow{
   background:none;
-  letter-spacing:inherit;
-  text-shadow:inherit;
   border-radius:4px;
   transition:color .24s;
 }
-.months{display:grid;grid-template-columns:.95fr 1.13fr 1.13fr .95fr;flex:1}
-.season[aria-pressed="true"]{color:var(--active);font-style:italic;font-weight:600}
-.season:after{
-  content:"";
-  position:absolute;
-  top:calc(50% + .8em);
-  height:1.5px;
-  width:46%;
-  max-width:2.35em;
-  border-radius:50%;
-  background:currentColor;
-  opacity:0;
-  transform:scaleX(.4);
-  transition:transform .28s,opacity .24s;
-}
-.season[aria-pressed="true"]:after{opacity:1;transform:scaleX(1)}
-.arrow{width:clamp(34px,11.5vw,48px);flex:none}
 .arrow svg{
   width:1.05em;
   height:1.05em;
@@ -253,11 +238,10 @@ nav button:focus-visible{outline:2px solid var(--active);outline-offset:0}
   nav button:hover{color:var(--active)}
   #prev:hover svg{translate:-.17em 0}
   #next:hover svg{translate:.17em 0}
-  .season[aria-pressed="false"]:hover:after{opacity:.5;transform:scaleX(.6)}
 }
 @media(max-height:480px){
   main{--nav-h:36px}
-  nav{margin-top:max(14px,calc(var(--card-w)*.088));font-size:min(4.65vw,15px)}
+  nav{margin-top:max(14px,calc(var(--card-w)*.088));font-size:min(6vw,18px)}
 }
 @media(max-height:325px){
   .pill{min-height:28px;font-size:12px;gap:4px}

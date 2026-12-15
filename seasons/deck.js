@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const seasons = [
-    {key:'spring', stop:86/24, verb:'blow', color:'#d6b2b7', scene:'Blow a dandelion on Roosevelt Island.'},
-    {key:'summer', stop:70/24, verb:'split', color:'#75bbcf', scene:'Split a double ice pop at Coney Island.'},
-    {key:'autumn', stop:82/24, verb:'snap', color:'#c39579', scene:'Take a Halloween photo in Central Park.'},
-    {key:'winter', stop:85/24, verb:'dip', color:'#9ca5c6', scene:'Dip a marshmallow in hot chocolate at the Christmas market.'}
+    {key:'spring', name:'Spring', stop:86/24, verb:'blow', color:'#d6b2b7', scene:'Blow a dandelion on Roosevelt Island.'},
+    {key:'summer', name:'Summer', stop:70/24, verb:'split', color:'#75bbcf', scene:'Split a double ice pop at Coney Island.'},
+    {key:'autumn', name:'Autumn', stop:82/24, verb:'snap', color:'#c39579', scene:'Take a Halloween photo in Central Park.'},
+    {key:'winter', name:'Winter', stop:85/24, verb:'dip', color:'#9ca5c6', scene:'Dip a marshmallow in hot chocolate at the Christmas market.'}
   ];
   const resource = name => name === 'winter.mp4' ? '../assets/snow.mp4' :
     name === 'winter.webp' ? '../assets/poster.webp' : 'media/' + name;
@@ -14,7 +14,7 @@
   const film = byId('film'), tap = byId('tap'), sound = byId('sound');
   const front = document.querySelector('.front');
   const backs = ['.near','.middle','.far'].map(s => document.querySelector(s));
-  const tabs = [...document.querySelectorAll('.season')];
+  const seasonLabel = byId('season');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fromHash = () => Math.max(0, seasons.findIndex(s => '#' + s.key === location.hash.toLowerCase()));
   let current = fromHash(), requested = current, turning = false;
@@ -33,7 +33,7 @@
     tap.setAttribute('aria-label', title);
     if (active) {
       byId('label').textContent = title;
-      byId('live').textContent = tabs[current].textContent + '. ' + title;
+      byId('live').textContent = seasons[current].name + '. ' + title;
     }
     if (value !== 'intro') cancelAnimationFrame(watch);
   }
@@ -123,7 +123,7 @@
   function highlight(i) {
     document.body.dataset.season = seasons[i].key;
     document.querySelector('meta[name="theme-color"]').content = seasons[i].color;
-    tabs.forEach((tab, j) => tab.setAttribute('aria-pressed', String(j === i)));
+    seasonLabel.textContent = seasons[i].name;
   }
   function openCard(i) {
     current = i;
@@ -134,7 +134,7 @@
     film.poster = resource(season.key + '-start.webp');
     film.style.transition = 'none';
     film.style.opacity = '0';
-    film.setAttribute('aria-label', tabs[i].textContent + ' in New York. ' + season.scene);
+    film.setAttribute('aria-label', season.name + ' in New York. ' + season.scene);
     film.src = resource(season.key + '.mp4');
     audio(soundChoice === true);
     play('intro', false);
@@ -193,7 +193,6 @@
     }
     if (!turning && requested !== current) turn(requested);
   }
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => choose(i)));
   byId('prev').addEventListener('click', () => choose(requested - 1));
   byId('next').addEventListener('click', () => choose(requested + 1));
   window.addEventListener('hashchange', () => choose(fromHash()));
@@ -264,7 +263,6 @@
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       if (!e.repeat) choose(requested + (e.key === 'ArrowRight' ? 1 : -1));
-      if (tabs.includes(e.target)) tabs[requested].focus({preventScroll:true});
       return;
     }
     if (e.target !== tap && e.target !== document.body && !(e.key === ' ' && e.target.closest('nav'))) return;
